@@ -1,20 +1,29 @@
-/*
-  В функцию rangeSum() приходят два целых неотрицательных числа.
-  Используя цикл for, просуммируйте все четные числа в диапазоне между этими значениями (включительно)
-  и верните итоговый результат.
-*/
-export function rangeSum(start, end) {}
+export function rangeSum(start, end) {
+  let total = 0;
+  const lower = Math.min(start, end);
+  const upper = Math.max(start, end);
+  for (let i = lower + (lower % 2); i <= upper; i += 2) {
+    total += i;
+  }
+  return total;
+}
 
-/*
-  В функцию iterationCount() приходит неотрицательное число.
-  Используя цикл while, выполняйте деление этого числа на два до тех пор, пока результат деления больше 0.1
-  и верните количество потребовавшихся итераций (т.е. сколько раз пришлось выполнить деление).
-*/
-export function iterationCount(a) {}
+export function iterationCount(a) {
+  let count = 0;
+  while (a > 0.1) {
+    a /= 2;
+    count++;
+  }
+  return count;
+}
 
-/*
-  В функцию symbolsReplace() приходит строка текста.
-  Используя цикл do while, замените в тексте каждый третий символ на символ нижнего подчеркивания
-  и верните итоговый результат.
-*/
-export function symbolsReplace(message) {}
+export function symbolsReplace(message) {
+  const chars = Array.from(message);
+  if (chars.length < 3) return message;
+  let index = 2;
+  do {
+    chars[index] = '_';
+    index += 3;
+  } while (index < chars.length);
+  return chars.join('');
+}
